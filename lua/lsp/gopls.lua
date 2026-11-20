@@ -101,6 +101,7 @@ return {
       usePlaceholders = false,   -- 補完で関数の引数を自動挿入
       completeUnimported = true, -- import されてないパッケージ補完
       staticcheck = true,        -- staticcheck を有効化
+      gofumpt = true,
       analyses = {
         unusedparams = true,
         shadow = true,
