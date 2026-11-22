@@ -17,6 +17,7 @@ local servers = {
   "ocamllsp",
   "basedpyright",
   "ruff",
+  "rust_analyzer",
 }
 -- Enable LSP servers for Neovim 0.11+
 
@@ -31,13 +32,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     local buf = args.buf
     if client then
-      --[[
-            -- Built-in completion
-            if client:supports_method("textDocument/completion") then
-                vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
-            end
-            ]] --
-
       -- Inlay hints
       if client:supports_method("textDocument/inlayHint") then
         vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
