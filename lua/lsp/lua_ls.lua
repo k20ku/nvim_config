@@ -94,6 +94,9 @@ local function library(plugins)
   -- path-to user-setting file
   table.insert(paths, vim.fn.stdpath("config") .. "/lua")
   table.insert(paths, vim.env.VIMRUNTIME .. "/lua")
+  table.insert(paths, "${3rd}/luv/library")
+  table.insert(paths, "${3rd}/busted/library")
+
   return paths
 end
 
@@ -120,8 +123,7 @@ return {
       workspace = {
         checkThirdParty = false,
         library = library({
-          "${3rd}/luv/library",
-          "${3rd}/busted/library",
+          "lazy.nvim",
         })
       },
       completion = {
