@@ -63,6 +63,5 @@ return {
       nargs = 1,
       complete = 'file',
     })
-    print("basedpyright attached")
   end,
 }
