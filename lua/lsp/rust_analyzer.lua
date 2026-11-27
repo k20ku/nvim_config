@@ -92,7 +92,25 @@ end
 
 ---@type vim.lsp.Config
 return {
-  cmd = { 'rust-analyzer' },
+  -- Resolve the rust-analyzer binary per project via rustup, so the toolchain
+  -- pinned in rust-toolchain.toml is respected on any machine.
+  cmd = function(dispatchers, config)
+    local root = config.root_dir or vim.uv.cwd()
+
+    -- Run `rustup which` inside the project root so rust-toolchain.toml applies
+    local result = vim.system(
+      { 'rustup', 'which', 'rust-analyzer' },
+      { cwd = root, text = true }
+    ):wait()
+
+    -- Fall back to whatever is in PATH if rustup is missing or the component is not installed
+    local bin = 'rust-analyzer'
+    if result.code == 0 then
+      bin = vim.trim(result.stdout)
+    end
+
+    return vim.lsp.rpc.start({ bin }, dispatchers, { cwd = root })
+  end,
   filetypes = { 'rust' },
   root_dir = function(bufnr, on_dir)
     if not executable_exists('cargo') then
